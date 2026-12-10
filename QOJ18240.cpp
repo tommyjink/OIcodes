@@ -42,13 +42,13 @@ void solve()
     while(!q.empty())
     {
         int u=q.front();q.pop();
-        if(u==1||u==n)continue;
+        if(u==1||u==n||deg[u]!=2)continue;
         int x=*s[u].begin();del(u,x);
         int y=*s[u].begin();del(u,y);
         int A=f[x][u],B=f[u][y];
+        ans+=A*w[y]+w[x]*B+A*B+(1-s[x].count(y))*w[x]*w[y];
         if(s[x].count(y)){f[x][y]=f[y][x]=0;}
         else add(x,y),f[x][y]=f[y][x]=A+B+w[u];
-        ans+=A*w[y]+w[x]*B+A*B+(1-s[x].count(y))*w[x]*w[y];
         if(deg[x]==2)q.push(x);
         if(deg[y]==2)q.push(y);
     }
